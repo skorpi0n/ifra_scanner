@@ -1,4 +1,4 @@
-const CACHE_NAME = "ifra-scanner-v74";
+const CACHE_NAME = "ifra-scanner-v75";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./manufacturer-codes.json", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/ifra-scanner-url-qr.png"];
 
 self.addEventListener("install", event => {
