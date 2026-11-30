@@ -1,4 +1,4 @@
-const CACHE_NAME = "ifra-scanner-v71";
+const CACHE_NAME = "ifra-scanner-v72";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./manufacturer-codes.json", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
@@ -16,7 +16,7 @@ self.addEventListener("fetch", event => {
 
   // Third-party libraries needed by the scanner and OCR are cached on first use.
   const scannerLibrary =
-    (url.hostname === "cdnjs.cloudflare.com" && url.pathname.includes("quagga")) ||
+    (url.hostname === "cdnjs.cloudflare.com" && (url.pathname.includes("quagga") || url.pathname.includes("qrcodejs"))) ||
     (url.hostname === "cdn.jsdelivr.net" && /\/(tesseract\.js|tesseract\.js-core)@/.test(url.pathname)) ||
     url.hostname === "tessdata.projectnaptha.com";
   if (scannerLibrary) {
